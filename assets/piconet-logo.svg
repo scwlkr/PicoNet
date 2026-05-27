@@ -1,0 +1,51 @@
+<svg width="920" height="260" viewBox="0 0 920 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">PicoNet</title>
+  <desc id="desc">A compact terminal network logo for PicoNet.</desc>
+  <defs>
+    <linearGradient id="panel" x1="56" y1="34" x2="251" y2="219" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10272B"/>
+      <stop offset="1" stop-color="#050B0D"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="87" y1="67" x2="246" y2="203" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7CFFCB"/>
+      <stop offset="0.52" stop-color="#1DE7E7"/>
+      <stop offset="1" stop-color="#F5B84B"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.12 0 0 0 0 1 0 0 0 0 0.78 0 0 0 0.85 0" result="color"/>
+      <feBlend in="SourceGraphic" in2="color" mode="screen"/>
+    </filter>
+  </defs>
+  <rect width="920" height="260" rx="36" fill="#030708"/>
+  <rect x="24" y="24" width="872" height="212" rx="28" fill="#071113" stroke="#17343A"/>
+  <g transform="translate(58 46)">
+    <rect width="168" height="168" rx="30" fill="url(#panel)" stroke="#1B4349" stroke-width="2"/>
+    <circle cx="31" cy="28" r="5" fill="#F5B84B"/>
+    <circle cx="49" cy="28" r="5" fill="#7CFFCB"/>
+    <circle cx="67" cy="28" r="5" fill="#1DE7E7"/>
+    <path d="M37 78L62 103L37 128" stroke="#7CFFCB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+    <path d="M76 132H115" stroke="#1DE7E7" stroke-width="10" stroke-linecap="round" filter="url(#glow)"/>
+    <g stroke="url(#mint)" stroke-width="2" opacity="0.88">
+      <path d="M104 79L134 59"/>
+      <path d="M104 79L139 101"/>
+      <path d="M104 79L123 130"/>
+      <path d="M134 59L149 82"/>
+      <path d="M139 101L149 82"/>
+      <path d="M139 101L123 130"/>
+    </g>
+    <g filter="url(#glow)">
+      <circle cx="104" cy="79" r="7" fill="#7CFFCB"/>
+      <circle cx="134" cy="59" r="5" fill="#1DE7E7"/>
+      <circle cx="149" cy="82" r="4" fill="#F5B84B"/>
+      <circle cx="139" cy="101" r="6" fill="#7CFFCB"/>
+      <circle cx="123" cy="130" r="5" fill="#1DE7E7"/>
+    </g>
+  </g>
+  <g transform="translate(266 67)">
+    <text x="0" y="72" fill="#F3FFFA" font-family="Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="76" font-weight="800">PicoNet</text>
+    <text x="4" y="113" fill="#81A8A7" font-family="Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="23" font-weight="500">tiny terminal AI in WalkLang</text>
+    <path d="M5 142H482" stroke="#14383B" stroke-width="2"/>
+    <text x="4" y="178" fill="#7CFFCB" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="20">&gt; walk main.walk</text>
+  </g>
+</svg>

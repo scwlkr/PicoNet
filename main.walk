@@ -1,0 +1,120 @@
+imp: array
+imp: dir
+imp: file
+imp: http
+imp: io
+imp: map
+imp: random
+imp: string
+
+struct: Model
+    table map[string]array[string]
+
+func: word_char(ch string) bool
+    return: string.contains('abcdefghijklmnopqrstuvwxyz0123456789', ch)
+
+func: clean(raw string) string
+    var: text = ''
+    var: gap = false
+    var: i = 0
+    raw = string.lower(raw)
+    while: < i string.len(raw)
+        var: ch = raw[i]
+        if: word_char(ch)
+            if: gap
+                if: > string.len(text) 0
+                    text = string.concat(text, ' ')
+            text = string.concat(text, ch)
+            gap = false
+        else:
+            gap = true
+        i = + i 1
+    return: text
+
+func: words(text string) array[string]
+    if: == text ''
+        var: none array[string] = []
+        return: none
+    return: string.split(text, ' ')
+
+func: key(a string, b string) string
+    return: string.concat(string.concat(a, ' '), b)
+
+func: load_corpus() string
+    if: file.exists('corpus/cache/raw.txt')
+        return: file.read('corpus/cache/raw.txt')
+    if: not file.exists('corpus')
+        do: dir.make('corpus')
+    if: not file.exists('corpus/cache')
+        do: dir.make('corpus/cache')
+    var: got = http.get('https://www.gutenberg.org/cache/epub/1080/pg1080.txt')
+    if: got.ok
+        do: file.write('corpus/cache/raw.txt', got.body)
+        return: got.body
+    do: io.error_line('PicoNet: corpus download failed')
+    do: io.error_line(got.error)
+    return: ''
+
+func: train(seed_words array[string]) Model
+    var: table map[string]array[string] = map.empty()
+    var: i = 0
+    while: < (+ i 2) array.len(seed_words)
+        table = map.push(table, key(seed_words[i], seed_words[+ i 1]), seed_words[+ i 2])
+        i = + i 1
+    return: Model(table)
+
+func: pick(table map[string]array[string], seed string) string
+    if: not map.has(table, seed)
+        return: ''
+    return: random.choice(map.get(table, seed))
+
+func: seed_for(text string, keys array[string]) string
+    var: input_words = words(clean(text))
+    var: count = array.len(input_words)
+    if: >= count 2
+        var: first = - count 2
+        var: second = - count 1
+        return: key(input_words[first], input_words[second])
+    return: random.choice(keys)
+
+func: is_quit(text string) bool
+    var: input_words = words(clean(text))
+    if: == array.len(input_words) 1
+        return: == input_words[0] 'quit'
+    return: false
+
+func: reply(model Model, text string) string
+    var: keys = map.keys(model.table)
+    if: == array.len(keys) 0
+        return: 'no corpus'
+    var: seed = seed_for(text, keys)
+    if: not map.has(model.table, seed)
+        seed = random.choice(keys)
+    var: answer = ''
+    var: n = 0
+    while: < n 30
+        var: tok = pick(model.table, seed)
+        if: == tok ''
+            break:
+        if: == answer ''
+            answer = tok
+        else:
+            answer = string.concat(string.concat(answer, ' '), tok)
+        var: pair = words(seed)
+        seed = key(pair[1], tok)
+        n = + n 1
+    if: == answer ''
+        return: random.choice(keys)
+    return: answer
+
+var: raw = load_corpus()
+var: corpus_words = words(clean(raw))
+var: model = train(corpus_words)
+out: 'PicoNet: ready'
+
+while: true
+    var: line = in: 'You: '
+    if: is_quit(line)
+        break:
+    var: answer = reply(model, line)
+    out: 'PicoNet: {answer}'

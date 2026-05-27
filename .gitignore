@@ -1,0 +1,9 @@
+.DS_Store
+
+# Local secrets and environment.
+.env
+.env.*
+!.env.example
+
+# Runtime corpus cache. PicoNet recreates this on demand.
+corpus/cache/
